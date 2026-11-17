@@ -2,6 +2,7 @@
 
 @theme inline {
   --color-bg: #f5eee2;
+  --color-sand: #eadfc8;
   --color-ink: #1c1b17;
   --color-orange: #ff6600;
   --color-card: #fffcf3;
@@ -24,7 +25,6 @@
   --shadow-hard-7: 7px 7px 0 #1c1b17;
   --shadow-hard-8: 8px 8px 0 #1c1b17;
   --shadow-soft: 0 5px 12px rgba(28, 27, 23, 0.2);
-  --shadow-soft-chip: 0 5px 12px rgba(28, 27, 23, 0.22);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -34,7 +34,7 @@
 }
 
 body {
-  background: var(--color-bg);
+  background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-instrument-sans), sans-serif;
   font-style: normal;
@@ -45,10 +45,101 @@ body {
   outline-offset: 4px;
 }
 
-/* The one gradient on the page: a quiet dot grid behind the hero. */
-.bg-dots {
-  background-image: radial-gradient(var(--color-dot) 1.6px, transparent 1.6px);
-  background-size: 24px 24px;
+/* Hero backdrop: a soft glow over a faint dot grid. Only this layer is
+   masked, so the hero content is never faded. */
+.hero-bg {
+  background-image:
+    radial-gradient(
+      ellipse at 50% 38%,
+      rgba(255, 252, 243, 0.9) 0%,
+      rgba(255, 252, 243, 0) 60%
+    ),
+    radial-gradient(rgba(28, 27, 23, 0.14) 1.2px, transparent 1.5px);
+  background-size:
+    100% 100%,
+    22px 22px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 45%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+}
+
+/* The clips' cream margin decodes a shade off #F5EEE2 (about #F7EFE3, and it
+   varies by browser), which shows as a faint rectangle on the card. Fading
+   the outer few percent of the clip, which is only cream margin, hides that
+   edge without touching the window or adding a border or background. */
+.feather-edges {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Boxed sections: hero, feature cards, FAQ. */
+@layer components {
+  .box {
+    border: 3px solid var(--color-ink);
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+  @media (min-width: 640px) {
+    .box {
+      border-radius: 28px;
+      box-shadow: 8px 8px 0 var(--color-ink);
+    }
+  }
+}
+
+/* Feature cards pile up while scrolling. Pure CSS sticky; off on narrow
+   screens, for reduced motion, and for cards taller than the viewport
+   (StackCard sets data-tall). */
+.stack-spacer {
+  display: none;
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  /* Navbar bottom is at 72px, so the first strip starts at 96px. Each
+     covered card shows a 24px strip. --cover (0..1) is set on scroll by
+     FeatureVideo: the card shrinks from its top edge, darkens and loses
+     shadow as the next card slides over it. */
+  .stack-card:not([data-tall]) {
+    position: sticky;
+    top: calc(96px + var(--stack-i) * 24px);
+    z-index: calc(var(--stack-i) + 1);
+    transform: scale(calc(1 - var(--depth, 0) * 0.06));
+    transform-origin: top center;
+    will-change: transform;
+    backface-visibility: hidden;
+    box-shadow: calc(8px - var(--cover, 0) * 4px)
+      calc(8px - var(--cover, 0) * 4px) 0 var(--color-ink);
+  }
+  .stack-card:not([data-tall])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* 28px outer radius minus the 3px border */
+    border-radius: 25px;
+    background: var(--color-ink);
+    opacity: calc(var(--depth, 0) * 0.14);
+    pointer-events: none;
+    z-index: 2;
+  }
+  /* Extra scroll room after the last card, so the full pile holds for a
+     moment before it leaves. Not needed when the cards don't stack. */
+  .stack-spacer {
+    display: block;
+    height: 35vh;
+  }
+  .stack-card[data-tall] ~ .stack-spacer {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------------

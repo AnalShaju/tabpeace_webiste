@@ -5,7 +5,7 @@ export const storeUrl = process.env.NEXT_PUBLIC_CHROME_STORE_URL;
 export const isExtensionLive = flag && Boolean(storeUrl);
 
 const sizes = {
-  lg: "h-16 gap-3 px-8 text-[16px] rounded-[14px] shadow-hard-6",
+  lg: "w-full gap-3 rounded-[14px] px-4 py-4 text-[17px] shadow-hard-6 sm:w-auto sm:px-[30px]",
   sm: "min-h-11 gap-2 px-4 text-[15px] rounded-xl shadow-hard-3",
 } as const;
 
@@ -13,6 +13,7 @@ function LockIcon({ size }: { size: number }) {
   return (
     <svg
       aria-hidden="true"
+      className="hidden shrink-0 min-[380px]:block"
       width={size}
       height={size}
       viewBox="0 0 24 24"

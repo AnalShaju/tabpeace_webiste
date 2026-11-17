@@ -20,14 +20,6 @@ export type FeatureVideo = {
   alt: string;
 };
 
-export type FeatureChip = {
-  label: string;
-  color: string;
-  rotate: number;
-  left: string;
-  top: string;
-};
-
 export type Feature = {
   number: string;
   title: string;
@@ -39,8 +31,6 @@ export type Feature = {
     actions: { label: string; primary?: boolean }[];
   };
   done: string;
-  /** Decorative tags laid over the top-left corner of the video. */
-  chips?: FeatureChip[];
   /** Set this to swap the animated mock for a real recording. */
   video?: FeatureVideo;
 };
@@ -72,9 +62,6 @@ export const features: Feature[] = [
       actions: approve,
     },
     done: "Done. 1 group made.",
-    chips: [
-      { label: "Docs", color: "#8AB4F8", rotate: -5, left: "2%", top: "1%" },
-    ],
     video: {
       src: "/videos/feature-01-docs-v2.mp4",
       poster: "/posters/feature-01-docs-poster-v2.png",
@@ -105,10 +92,6 @@ export const features: Feature[] = [
       actions: approve,
     },
     done: "Done. College tabs untouched.",
-    chips: [
-      { label: "Study", color: "#81C995", rotate: -5, left: "2%", top: "1%" },
-      { label: "Coding", color: "#F28B82", rotate: 4, left: "17%", top: "2.5%" },
-    ],
     video: {
       src: "/videos/feature-02-separate-v2.mp4",
       poster: "/posters/feature-02-separate-poster-v2.png",

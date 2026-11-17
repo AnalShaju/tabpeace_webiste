@@ -27,28 +27,28 @@ export default function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="mx-auto w-full max-w-[820px] scroll-mt-[100px] px-6 py-24"
+      className="box grid scroll-mt-[100px] gap-8 bg-card p-6 sm:p-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12"
     >
-      <div className="flex flex-col items-center text-center">
-        <p className="rotate-2 rounded-full border-2 border-ink bg-card px-4 py-1.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] shadow-hard-4">
+      <div className="flex flex-col items-start">
+        <p className="rounded-full border-[3px] border-ink bg-chrome-blue px-4 py-1.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] shadow-hard-4">
           FAQ
         </p>
         <h2
           id="faq-title"
-          className="mt-6 text-balance text-[30px] font-bold leading-[1.08] sm:text-[38px] tracking-[-0.03em]"
+          className="mt-5 text-balance text-[30px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[38px]"
         >
           Questions, answered.
         </h2>
       </div>
 
-      <div className="mt-12 flex flex-col gap-5">
+      <div className="flex flex-col gap-3.5">
         {faqs.map((item) => (
           <details
             key={item.q}
             id={item.id}
-            className="group scroll-mt-6 rounded-[14px] border-[3px] border-ink bg-card shadow-hard-5"
+            className="group scroll-mt-[100px] rounded-xl border-[3px] border-ink bg-bg px-5 py-4 shadow-hard-4"
           >
-            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[11px] px-5 py-3 text-base font-bold leading-snug [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md text-base font-bold leading-snug [&::-webkit-details-marker]:hidden">
               {item.q}
               <span
                 aria-hidden="true"
@@ -58,7 +58,7 @@ export default function Faq() {
                 <span className="hidden group-open:inline">−</span>
               </span>
             </summary>
-            <p className="px-5 pb-5 text-[15px] leading-[1.6] text-muted">
+            <p className="max-w-[640px] pt-3 text-[15px] leading-[1.6] text-muted">
               {item.a}
             </p>
           </details>

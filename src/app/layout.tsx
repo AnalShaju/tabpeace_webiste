@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${instrumentSans.variable} ${courierPrime.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col gap-5 px-4 pb-8 pt-4 sm:gap-7 sm:px-6">
         <Nav />
         {children}
         <Footer />
