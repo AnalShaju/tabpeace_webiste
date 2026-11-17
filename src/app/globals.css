@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #f5eee2;
+  --color-ink: #1c1b17;
+  --color-orange: #ff6600;
+  --color-card: #fffcf3;
+  --color-muted: #3a382f;
+  --color-locked: #e3d9c3;
+  --color-focus: #1a73e8;
+  --color-dot: #d3c8ae;
+  /* Chrome tab-group colors, used by the demo mock only */
+  --color-chrome-blue: #8ab4f8;
+  --color-chrome-green: #81c995;
+
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-courier-prime);
+
+  --shadow-hard-2: 2px 2px 0 #1c1b17;
+  --shadow-hard-3: 3px 3px 0 #1c1b17;
+  --shadow-hard-4: 4px 4px 0 #1c1b17;
+  --shadow-hard-5: 5px 5px 0 #1c1b17;
+  --shadow-hard-6: 6px 6px 0 #1c1b17;
+  --shadow-hard-7: 7px 7px 0 #1c1b17;
+  --shadow-hard-8: 8px 8px 0 #1c1b17;
+  --shadow-soft: 0 5px 12px rgba(28, 27, 23, 0.2);
+  --shadow-soft-chip: 0 5px 12px rgba(28, 27, 23, 0.22);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-instrument-sans), sans-serif;
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* The one gradient on the page: a quiet dot grid behind the hero. */
+.bg-dots {
+  background-image: radial-gradient(var(--color-dot) 1.6px, transparent 1.6px);
+  background-size: 24px 24px;
+}
+
+/* ------------------------------------------------------------------
+   Demo mock. Base styles describe the FINISHED state, so anyone who
+   prefers reduced motion sees the result. Keyframes only run below.
+   ------------------------------------------------------------------ */
+.mock-tab,
+.mock-chip {
+  flex: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-courier-prime), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+  background-color: var(--tint, var(--color-card));
+}
+
+.mock-tab {
+  max-width: 76px;
+  padding: 7px 9px;
+  border: 2px solid var(--color-ink);
+  border-bottom-width: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Duplicate tabs: already gone in the finished state. */
+.mock-tab--closes {
+  max-width: 0;
+  padding-inline: 0;
+  border-inline-width: 0;
+  opacity: 0;
+}
+
+.mock-chip {
+  max-width: 120px;
+  margin-bottom: 5px;
+  padding: 3px 8px;
+  border: 2px solid var(--color-ink);
+  border-radius: 7px;
+}
+
+.mock-typed {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: calc(var(--n) * 1ch);
+}
+
+.mock-proposal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mock-tab {
+    animation: mock-tint 9s infinite;
+  }
+  .mock-tab--closes {
+    animation:
+      mock-tint 9s infinite,
+      mock-close 9s infinite;
+  }
+  .mock-chip {
+    animation: mock-chip 9s infinite;
+  }
+  .mock-typed {
+    animation: mock-type 9s infinite steps(var(--n));
+  }
+  .mock-bubble {
+    animation: mock-bubble 9s infinite;
+  }
+  .mock-proposal {
+    animation: mock-proposal 9s infinite;
+  }
+  .mock-done {
+    animation: mock-done 9s infinite;
+  }
+}
+
+@keyframes mock-type {
+  0%,
+  4% {
+    width: 0;
+  }
+  30%,
+  92% {
+    width: calc(var(--n) * 1ch);
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes mock-bubble {
+  0%,
+  3.9% {
+    opacity: 0;
+  }
+  4%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mock-proposal {
+  0%,
+  31% {
+    opacity: 0;
+  }
+  36%,
+  57% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mock-tint {
+  0%,
+  61.9% {
+    background-color: var(--color-card);
+  }
+  66%,
+  92% {
+    background-color: var(--tint, var(--color-card));
+  }
+  100% {
+    background-color: var(--color-card);
+  }
+}
+
+@keyframes mock-chip {
+  0%,
+  61.9% {
+    max-width: 0;
+    padding-inline: 0;
+    border-width: 0;
+    opacity: 0;
+  }
+  66%,
+  92% {
+    max-width: 120px;
+    padding-inline: 8px;
+    border-width: 2px;
+    opacity: 1;
+  }
+  100% {
+    max-width: 0;
+    padding-inline: 0;
+    border-width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes mock-close {
+  0%,
+  61.9% {
+    max-width: 76px;
+    padding-inline: 9px;
+    border-inline-width: 2px;
+    opacity: 1;
+  }
+  66%,
+  92% {
+    max-width: 0;
+    padding-inline: 0;
+    border-inline-width: 0;
+    opacity: 0;
+  }
+  100% {
+    max-width: 76px;
+    padding-inline: 9px;
+    border-inline-width: 2px;
+    opacity: 1;
+  }
+}
+
+@keyframes mock-done {
+  0%,
+  61.9% {
+    opacity: 0;
+  }
+  66%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
