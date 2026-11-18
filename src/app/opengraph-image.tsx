@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { site } from "@/lib/site";
 
 export const alt = site.ogAlt;
@@ -8,7 +10,11 @@ export const contentType = "image/png";
 const ink = "#1C1B17";
 const gap = 22;
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const png = await readFile(
+    join(process.cwd(), "public/logo/tabpeace-mark-512.png"),
+  );
+  const mark = `data:image/png;base64,${png.toString("base64")}`;
   const words = ["way", "to", "handle", "too", "many", "tabs."];
   return new ImageResponse(
     <div
@@ -79,39 +85,8 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center" }}>
-            <div
-              style={{
-                width: 52,
-                height: 52,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                justifyContent: "center",
-                gap: 8,
-                paddingLeft: 11,
-                background: "#FF6600",
-                border: `4px solid ${ink}`,
-                borderRadius: 12,
-                boxShadow: `4px 4px 0 ${ink}`,
-              }}
-            >
-              <div
-                style={{
-                  width: 29,
-                  height: 5,
-                  background: ink,
-                  borderRadius: 5,
-                }}
-              />
-              <div
-                style={{
-                  width: 19,
-                  height: 5,
-                  background: ink,
-                  borderRadius: 5,
-                }}
-              />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={mark} width={56} height={56} alt="" />
             <div
               style={{
                 marginLeft: 18,

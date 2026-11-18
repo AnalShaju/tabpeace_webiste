@@ -9,8 +9,11 @@ export default function Footer() {
     >
       <Link
         href="/"
-        className="inline-flex min-h-11 items-center text-[19px] font-bold underline-offset-4 hover:underline"
+        aria-label="TabPeace home"
+        className="inline-flex min-h-11 items-center gap-2.5 text-[19px] font-bold underline-offset-4 hover:underline"
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo/tabpeace-mark.svg" alt="" width={28} height={28} />
         TabPeace
       </Link>
       <p className="font-mono text-[14px]">

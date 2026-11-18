@@ -10,24 +10,6 @@ const links = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-function LogoIcon() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex size-[22px] flex-none items-center justify-center rounded-[5px] border-2 border-ink bg-card max-[359px]:hidden"
-    >
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M4 8h16M4 16h10"
-          stroke="#1c1b17"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
 function LockIcon({ size }: { size: number }) {
   return (
     <svg
@@ -145,9 +127,17 @@ export default function Nav() {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-[7px] border-2 border-ink bg-orange py-1 pl-[5px] pr-3 text-[15px] font-bold leading-[22px] tracking-[-0.01em] text-ink shadow-hard-2 max-[359px]:pl-3 min-[720px]:text-[16px]"
+              aria-label="TabPeace home"
+              className="inline-flex items-center gap-2 rounded-[7px] py-px pl-1 pr-2 text-[20px] font-bold leading-[34px] tracking-[-0.02em] text-ink"
             >
-              <LogoIcon />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo/tabpeace-mark.svg"
+                alt=""
+                width={34}
+                height={34}
+                className="size-[30px] flex-none min-[720px]:size-[34px]"
+              />
               TabPeace
             </Link>
 
