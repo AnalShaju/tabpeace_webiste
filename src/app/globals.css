@@ -14,8 +14,10 @@
   --color-chrome-blue: #8ab4f8;
   --color-chrome-green: #81c995;
 
-  --font-sans: var(--font-instrument-sans);
-  --font-mono: var(--font-courier-prime);
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-courier-prime), "Courier New", ui-monospace, monospace;
 
   --shadow-hard-2: 2px 2px 0 #1c1b17;
   --shadow-hard-3: 3px 3px 0 #1c1b17;
@@ -104,41 +106,84 @@ body {
   display: none;
 }
 
-@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
-  /* Navbar bottom is at 72px, so the first strip starts at 96px. Each
-     covered card shows a 24px strip. --cover (0..1) is set on scroll by
-     FeatureVideo: the card shrinks from its top edge, darkens and loses
-     shadow as the next card slides over it. */
-  .stack-card:not([data-tall]) {
+/* Feature cards pile up while scrolling, on every screen size except for
+   reduced motion. Pure CSS sticky. --cover (0..1) and --depth are set on
+   scroll by FeatureVideo: covered cards shrink from their top edge, darken
+   and lose shadow as the next card slides over them.
+
+   Phone values first: the navbar (and its shadow) ends by about 86px, so the
+   first strip starts at 96px and each covered card shows an 18px strip. The
+   shadow is a constant 3px so it never hides more than 3px of the strip
+   below, and the overlay is at most 5% so covered cards stay cream. */
+@media (prefers-reduced-motion: no-preference) {
+  .stack-card {
     position: sticky;
-    top: calc(96px + var(--stack-i) * 24px);
+    top: calc(96px + var(--stack-i) * 18px);
     z-index: calc(var(--stack-i) + 1);
-    transform: scale(calc(1 - var(--depth, 0) * 0.06));
+    transform: translateZ(0) scale(calc(1 - var(--depth, 0) * 0.04));
     transform-origin: top center;
     will-change: transform;
     backface-visibility: hidden;
-    box-shadow: calc(8px - var(--cover, 0) * 4px)
-      calc(8px - var(--cover, 0) * 4px) 0 var(--color-ink);
+    box-shadow: 3px 3px 0 var(--color-ink);
   }
-  .stack-card:not([data-tall])::after {
+  .stack-card::after {
     content: "";
     position: absolute;
     inset: 0;
-    /* 28px outer radius minus the 3px border */
-    border-radius: 25px;
+    /* 20px outer radius minus the 3px border */
+    border-radius: 17px;
     background: var(--color-ink);
-    opacity: calc(var(--depth, 0) * 0.14);
+    /* --depth runs 0..2, so this tops out at 5% */
+    opacity: calc(var(--depth, 0) * 0.025);
     pointer-events: none;
     z-index: 2;
   }
   /* Extra scroll room after the last card, so the full pile holds for a
-     moment before it leaves. Not needed when the cards don't stack. */
+     moment before it leaves. */
   .stack-spacer {
     display: block;
+    height: 25vh;
+  }
+}
+
+/* Larger screens: bigger strips and a stronger recede. Cards taller than the
+   viewport minus 140px (data-tall, set by StackCard) stay static here so no
+   content is ever trapped. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .stack-card {
+    top: calc(96px + var(--stack-i) * 24px);
+    transform: translateZ(0) scale(calc(1 - var(--depth, 0) * 0.06));
+    box-shadow: calc(8px - var(--cover, 0) * 4px)
+      calc(8px - var(--cover, 0) * 4px) 0 var(--color-ink);
+  }
+  .stack-card::after {
+    border-radius: 25px;
+    opacity: calc(var(--depth, 0) * 0.14);
+  }
+  .stack-spacer {
     height: 35vh;
+  }
+  .stack-card[data-tall] {
+    position: static;
+    transform: none;
+    box-shadow: 8px 8px 0 var(--color-ink);
+  }
+  .stack-card[data-tall]::after {
+    display: none;
   }
   .stack-card[data-tall] ~ .stack-spacer {
     display: none;
+  }
+}
+
+/* Short phones (360x640 and similar): tighten the cards so each one fits. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .stack-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  .stack-card p {
+    font-size: 14px;
   }
 }
 

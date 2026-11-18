@@ -5,7 +5,7 @@ export const storeUrl = process.env.NEXT_PUBLIC_CHROME_STORE_URL;
 export const isExtensionLive = flag && Boolean(storeUrl);
 
 const sizes = {
-  lg: "w-full gap-3 rounded-[14px] px-4 py-4 text-[17px] shadow-hard-6 sm:w-auto sm:px-[30px]",
+  lg: "w-full gap-3 rounded-[14px] px-4 py-4 text-base shadow-hard-6 sm:w-auto sm:px-[30px] sm:text-[17px]",
   sm: "min-h-11 gap-2 px-4 text-[15px] rounded-xl shadow-hard-3",
 } as const;
 

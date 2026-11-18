@@ -1,34 +1,59 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Courier_Prime, Instrument_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import { site } from "@/lib/site";
 import "./globals.css";
 
+// Only the weights the site actually uses (400 body, 600 links, 700 headings).
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
+  display: "swap",
 });
 
+// next/font's automatic fallback for Courier Prime is metric-adjusted Arial,
+// so mono labels showed up in a sans-serif until the webfont arrived (or when
+// it was slow or blocked on phones). Fall back to real monospace fonts.
 const courierPrime = Courier_Prime({
   variable: "--font-courier-prime",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Courier New", "ui-monospace", "monospace"],
 });
 
-const title = "TabPeace – Make peace with your tabs";
-const description =
-  "Tell TabPeace what you're working on. It sorts your open tabs into Chrome's own tab groups, and changes nothing until you approve.";
-
 export const metadata: Metadata = {
-  title,
-  description,
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.author, url: site.xUrl }],
+  creator: site.author,
+  alternates: { canonical: "/" },
   openGraph: {
-    title,
-    description,
     type: "website",
-    siteName: "TabPeace",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: "en_US",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    creator: site.xHandle,
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#EADFC8",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,6 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrumentSans.variable} ${courierPrime.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col gap-5 px-4 pb-8 pt-4 sm:gap-7 sm:px-6">
+        <a
+          href="#main"
+          className="sr-only rounded-[10px] border-[3px] border-ink bg-card px-4 py-2 font-bold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:shadow-hard-4"
+        >
+          Skip to content
+        </a>
         <Nav />
         {children}
         <Footer />

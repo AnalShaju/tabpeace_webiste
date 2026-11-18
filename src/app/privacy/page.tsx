@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Container from "@/components/Container";
 
+// TODO(launch): this is placeholder text. The real privacy policy must
+// replace it before the Chrome Web Store submission.
 export const metadata: Metadata = {
-  title: "Privacy (draft) – TabPeace",
-  description: "What TabPeace collects and sends. This page is a draft.",
+  title: "Privacy",
+  description:
+    "What TabPeace collects and sends when you use the Chrome extension.",
 };
 
 const sections = [
@@ -56,7 +58,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <Container as="main" className="flex-1">
+    <Container as="main" id="main" className="flex-1">
       <div className="box bg-bg px-6 pb-12 pt-28 sm:px-12 sm:pb-16 sm:pt-32">
         <div className="max-w-[820px]">
           <p className="inline-block -rotate-2 rounded-full border-2 border-ink bg-orange px-4 py-1.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] shadow-hard-4">
@@ -67,14 +69,7 @@ export default function PrivacyPage() {
           </h1>
           <p className="mt-4 max-w-[600px] text-base leading-[1.55] text-muted">
             This page is a draft. It describes what TabPeace does today and will
-            be expanded before launch. The short version is also in the{" "}
-            <Link
-              href="/#privacy-faq"
-              className="font-semibold underline underline-offset-4"
-            >
-              FAQ
-            </Link>
-            .
+            be expanded before launch.
           </p>
 
           <div className="mt-12 flex flex-col gap-6">

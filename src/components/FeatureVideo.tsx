@@ -147,7 +147,9 @@ export default function FeatureVideo({
       const line = window.innerHeight * 0.55;
       const top = card.getBoundingClientRect().top;
       const nextTop = next ? next.getBoundingClientRect().top : Infinity;
-      const covered = nextTop <= top + 48 || nextTop < line;
+      // 40px on phones (14px strips), 48px on larger screens (24px strips).
+      const covered =
+        nextTop <= top + (window.innerWidth < 768 ? 40 : 48) || nextTop < line;
 
       // --cover (0..1): how far the next card has slid over this one. Drives
       // the shadow. --depth adds up the covers of every later card, so cards
@@ -196,6 +198,8 @@ export default function FeatureVideo({
       {!reduced && (
         <video
           ref={videoRef}
+          width={1600}
+          height={900}
           src={armed ? src : undefined}
           poster={poster}
           aria-label={label}

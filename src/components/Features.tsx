@@ -21,12 +21,12 @@ export default function Features() {
         </h2>
       </div>
 
-      <div className="flex flex-col gap-5 sm:gap-7">
+      <div className="flex flex-col gap-6 min-[768px]:gap-7">
         {features.map((feature, i) => (
           <StackCard
             key={feature.number}
             index={i}
-            className={`box flex min-h-[min(72svh,640px)] flex-col justify-center gap-12 bg-bg p-6 sm:p-12 min-[900px]:flex-row min-[900px]:items-center ${
+            className={`box flex flex-col justify-start gap-4 bg-bg p-5 min-[768px]:min-h-[min(72svh,640px)] min-[768px]:justify-center min-[768px]:gap-12 min-[768px]:p-12 min-[900px]:flex-row min-[900px]:items-center ${
               i % 2 === 1 ? "min-[900px]:flex-row-reverse" : ""
             }`}
           >
@@ -34,10 +34,10 @@ export default function Features() {
               <span className="flex size-[50px] items-center justify-center rounded-[13px] border-[3px] border-ink bg-orange font-mono text-[19px] font-bold shadow-hard-4">
                 {feature.number}
               </span>
-              <h3 className="mt-5 text-[28px] font-bold leading-[1.12] tracking-[-0.02em] sm:text-[34px]">
+              <h3 className="mt-3 text-[26px] font-bold leading-[1.12] tracking-[-0.02em] min-[768px]:mt-5 min-[768px]:text-[34px]">
                 {feature.title}
               </h3>
-              <p className="mt-4 max-w-[400px] text-base leading-[1.55] text-muted sm:text-[17px]">
+              <p className="mt-2 max-w-[400px] text-[15px] leading-[1.5] text-muted min-[768px]:mt-4 min-[768px]:text-[17px] min-[768px]:leading-[1.55]">
                 {feature.body}
               </p>
             </div>

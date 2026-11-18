@@ -1,24 +1,16 @@
-const faqs = [
+/** FAQ content. Edit the questions and answers here. */
+const faqs: { q: string; a: string }[] = [
   {
-    id: "privacy-faq",
-    q: "What leaves my browser?",
-    a: "Your instruction plus the title and domain of each tab. Query strings are stripped, and page contents are never read or sent. Anonymous usage events like “installed” or “approved” are tracked, and they never include tab content.",
+    q: "What does TabPeace do?",
+    a: "You type what you're working on, in plain words. TabPeace proposes Chrome tab groups for your open tabs, and you approve or dismiss them.",
   },
   {
     q: "Will it change my tabs without asking?",
-    a: "No. TabPeace shows a preview first, and nothing is grouped or closed until you approve it. Every change can be undone.",
+    a: "No. It shows you what it plans to do first, and nothing moves until you approve. You can undo it afterwards.",
   },
   {
-    q: "Do I need an account?",
-    a: "Not for your first request. After that, you sign in with Google and get 10 free chats every month. TabPeace stores your email and your monthly usage count.",
-  },
-  {
-    q: "Does it touch pinned tabs or my existing groups?",
-    a: "Pinned tabs and other windows are skipped by default. Existing groups change only when you ask. You can also say “don't touch my college tabs” and they are left out entirely.",
-  },
-  {
-    q: "How is this different from Chrome's own tab groups?",
-    a: "TabPeace uses Chrome's native groups, so they live in your tab bar as usual. The difference is who does the sorting: you describe what you're working on in plain words, and it proposes the groups, names and colors for you.",
+    q: "When can I get it?",
+    a: "Soon, on the Chrome Web Store. The “Add to Chrome” button at the top unlocks the day it goes live.",
   },
 ];
 
@@ -45,10 +37,9 @@ export default function Faq() {
         {faqs.map((item) => (
           <details
             key={item.q}
-            id={item.id}
             className="group scroll-mt-[100px] rounded-xl border-[3px] border-ink bg-bg px-5 py-4 shadow-hard-4"
           >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md text-base font-bold leading-snug [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-md text-base font-bold leading-snug [&::-webkit-details-marker]:hidden">
               {item.q}
               <span
                 aria-hidden="true"

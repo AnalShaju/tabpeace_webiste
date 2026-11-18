@@ -3,9 +3,10 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /**
- * A feature card that becomes sticky on wide screens (see .stack-card in
- * globals.css). If the card is taller than the viewport minus 140px, it is
- * marked data-tall and stays static, so no content is ever trapped.
+ * A feature card that stacks on scroll (see .stack-card in globals.css).
+ * On screens 768px and wider, a card taller than the viewport minus 140px is
+ * marked data-tall and stays static there, so no content is ever trapped.
+ * Phone cards are compact and always stack.
  */
 export default function StackCard({
   index,
