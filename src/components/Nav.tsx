@@ -8,7 +8,6 @@ import { isExtensionLive, storeUrl } from "./CtaButton";
 const links = [
   { href: "/#features", label: "Features" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/privacy", label: "Privacy" },
 ];
 
 function LogoIcon() {
