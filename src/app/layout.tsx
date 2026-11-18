@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Courier_Prime, Instrument_Sans } from "next/font/google";
+import Script from "next/script";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import { site } from "@/lib/site";
@@ -76,6 +77,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         {children}
         <Footer />
+        {/* Umami analytics: loaded after hydration so it never blocks rendering. */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="2023a5de-8ef2-4339-a33a-099dbb7d457f"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
