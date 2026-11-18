@@ -41,7 +41,7 @@ export default function CtaButton({ size = "lg" }: { size?: "lg" | "sm" }) {
       <a
         href={storeUrl}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         className={`${base} bg-orange text-ink motion-safe:transition-[transform,box-shadow] ${hover}`}
       >
         Add to Chrome

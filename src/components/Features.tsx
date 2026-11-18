@@ -42,7 +42,7 @@ export default function Features() {
               </p>
             </div>
             <div className="min-w-0 min-[900px]:flex-[1.6_1_0]">
-              <FeatureMedia feature={feature} priority={i === 0} />
+              <FeatureMedia feature={feature} />
             </div>
           </StackCard>
         ))}

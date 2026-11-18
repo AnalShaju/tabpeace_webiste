@@ -23,24 +23,17 @@ type Props = {
   src: string;
   poster: string;
   label: string;
-  /** True for the first feature, which sits near the top of the page. */
-  priority?: boolean;
 };
 
-export default function FeatureVideo({
-  src,
-  poster,
-  label,
-  priority = false,
-}: Props) {
+export default function FeatureVideo({ src, poster, label }: Props) {
   const reduced = usePrefersReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const inView = useRef(false);
 
-  // The file is requested only once the frame is near the viewport. Even the
-  // priority video waits for this client-side check, so visitors who prefer
-  // reduced motion never download it.
+  // The file is requested only once the frame is near the viewport, so the
+  // hero never waits on media and visitors who prefer reduced motion never
+  // download the videos.
   const [armed, setArmed] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -189,10 +182,9 @@ export default function FeatureVideo({
     >
       <Image
         src={poster}
-        alt={reduced ? label : ""}
+        alt={label}
         fill
         sizes="(min-width: 1232px) 700px, (min-width: 900px) 58vw, 100vw"
-        priority={priority}
         className="object-cover"
       />
       {!reduced && (
@@ -203,10 +195,11 @@ export default function FeatureVideo({
           src={armed ? src : undefined}
           poster={poster}
           aria-label={label}
+          aria-hidden="true"
           muted
           loop
           playsInline
-          preload={priority ? "auto" : "metadata"}
+          preload="none"
           onLoadedData={() => {
             setLoaded(true);
             play();

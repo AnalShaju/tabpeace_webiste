@@ -87,7 +87,7 @@ function StoreButton({ where }: { where: "bar" | "menu" }) {
       <a
         href={storeUrl}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         className={`${common} inline-flex bg-orange text-ink motion-safe:transition-[transform,box-shadow] motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1px_1px_0_#1c1b17]`}
       >
         Add to Chrome

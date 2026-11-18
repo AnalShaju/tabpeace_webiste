@@ -1,7 +1,13 @@
 /** Single source of truth for site-wide identity. */
 export const site = {
   name: "TabPeace",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // `||`, not `??`: an empty NEXT_PUBLIC_SITE_URL (as in .env.example) must
+  // still fall back to production, so no preview or localhost URL leaks into
+  // canonical, Open Graph or the sitemap.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.tabpeace.xyz").replace(
+    /\/$/,
+    "",
+  ),
   author: "Anal Shaju",
   xHandle: "@analshaju_",
   xUrl: "https://x.com/analshaju_",

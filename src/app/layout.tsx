@@ -48,6 +48,10 @@ export const metadata: Metadata = {
     creator: site.xHandle,
   },
   robots: { index: true, follow: true },
+  // Optional Google Search Console verification token.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
