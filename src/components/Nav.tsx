@@ -10,26 +10,6 @@ const links = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-function LockIcon({ size }: { size: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      className="flex-none"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#3a382f"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="4" y="11" width="16" height="10" rx="2" />
-      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-    </svg>
-  );
-}
-
 function MenuIcon({ open }: { open: boolean }) {
   return (
     <svg
@@ -57,7 +37,13 @@ function MenuIcon({ open }: { open: boolean }) {
  * keep it in the menu). where="menu": full-width last item of the phone menu.
  * Live or locked comes from the same source as the hero button.
  */
-function StoreButton({ where }: { where: "bar" | "menu" }) {
+function StoreButton({
+  where,
+  onNavigate,
+}: {
+  where: "bar" | "menu";
+  onNavigate?: () => void;
+}) {
   const base =
     where === "bar"
       ? "whitespace-nowrap rounded-[7px] border-2 px-[14px] py-[7px] text-[12px] leading-4 shadow-hard-2 min-[720px]:text-[13px]"
@@ -76,20 +62,21 @@ function StoreButton({ where }: { where: "bar" | "menu" }) {
       </a>
     );
   }
+  // Not live yet: the same orange style as the hero button, pointing at the
+  // hero waitlist form.
   return (
-    <button
-      type="button"
-      disabled
-      aria-disabled="true"
-      className={`${common} cursor-not-allowed bg-locked text-muted ${
-        where === "bar"
-          ? "hidden gap-1.5 min-[720px]:inline-flex"
-          : "inline-flex"
-      }`}
+    <Link
+      href="/#waitlist"
+      onClick={() => {
+        onNavigate?.();
+        setTimeout(() => document.getElementById("waitlist-email")?.focus(), 0);
+      }}
+      className={`${common} ${
+        where === "bar" ? "hidden min-[720px]:inline-flex" : "inline-flex"
+      } bg-orange text-ink motion-safe:transition-[transform,box-shadow] motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1px_1px_0_#1c1b17]`}
     >
-      <LockIcon size={where === "bar" ? 13 : 15} />
-      Add to Chrome · soon
-    </button>
+      Join the waitlist
+    </Link>
   );
 }
 
@@ -192,7 +179,7 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <StoreButton where="menu" />
+            <StoreButton where="menu" onNavigate={() => setOpen(false)} />
           </div>
         </div>
       </Container>

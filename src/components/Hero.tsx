@@ -1,4 +1,5 @@
 import CtaButton, { isExtensionLive } from "./CtaButton";
+import WaitlistForm from "./WaitlistForm";
 
 export default function Hero() {
   return (
@@ -33,14 +34,23 @@ export default function Hero() {
           need and let TabPeace handle it.
         </p>
 
-        <div className="mt-[30px] flex w-full max-w-[340px] justify-center sm:mt-10 sm:w-auto sm:max-w-none">
-          <CtaButton size="lg" />
+        <div
+          id="waitlist"
+          className="mt-[30px] flex w-full scroll-mt-28 justify-center sm:mt-10"
+        >
+          {isExtensionLive ? (
+            <div className="flex w-full max-w-[340px] justify-center sm:w-auto sm:max-w-none">
+              <CtaButton size="lg" />
+            </div>
+          ) : (
+            <WaitlistForm />
+          )}
         </div>
 
         <p className="mt-3 max-w-[300px] text-balance text-center font-mono text-[12px] text-muted sm:mt-4 sm:max-w-none sm:text-[13px] sm:opacity-85">
           {isExtensionLive
             ? "Free to start. Works in Chrome on desktop."
-            : "Not live yet. Launching soon on the Chrome Web Store."}
+            : "One email when it launches. No spam."}
         </p>
       </div>
     </section>
