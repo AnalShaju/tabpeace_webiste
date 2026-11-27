@@ -16,17 +16,25 @@ export default function Footer() {
         <img src="/logo/tabpeace-mark.svg" alt="" width={28} height={28} />
         TabPeace
       </Link>
-      <p className="font-mono text-[14px]">
-        by{" "}
-        <a
-          href="https://x.com/analshaju_"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-2 underline-offset-4 hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-[3px]"
+      <div className="flex flex-wrap items-center justify-end gap-x-6 font-mono text-[14px]">
+        <Link
+          href="/privacy"
+          className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4 hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-[3px]"
         >
-          Anal Shaju
-        </a>
-      </p>
+          Privacy
+        </Link>
+        <p>
+          by{" "}
+          <a
+            href="https://x.com/analshaju_"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-2 underline-offset-4 hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-[3px]"
+          >
+            Anal Shaju
+          </a>
+        </p>
+      </div>
     </Container>
   );
 }

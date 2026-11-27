@@ -383,3 +383,47 @@ body {
     opacity: 0;
   }
 }
+
+/* Printing the Privacy Policy: plain black on white, just the text. */
+@media print {
+  body:has(.policy) {
+    display: block;
+    padding: 0;
+    background: #fff;
+  }
+  body:has(.policy) > :not(.policy),
+  body:has(.policy) header,
+  .policy-toc,
+  .policy .hero-bg {
+    display: none !important;
+  }
+  .policy {
+    display: block;
+  }
+  .policy * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .policy .box {
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+  }
+  .policy .lg\:grid {
+    display: block;
+  }
+  .policy h2 {
+    break-after: avoid;
+  }
+  .policy-table {
+    overflow: visible;
+  }
+  .policy-table table {
+    min-width: 0;
+  }
+  .policy tr,
+  .policy li {
+    break-inside: avoid;
+  }
+}
