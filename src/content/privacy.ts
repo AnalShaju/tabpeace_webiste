@@ -62,7 +62,7 @@ export const policySections: PolicySection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "Only a random install ID and a monthly count of AI tasks, to apply the free limit. We keep this for up to 13 months. We don't store what you type, your tab titles or the results. Undo information stays on your computer until you finish or close the browser.",
+        text: "Only a random install ID, a count of AI tasks in a rolling 30-day period, and the dates for that record, to apply the free limit. We delete it 13 months after your last AI task. We don't store what you type, your tab titles or the results. Undo information stays on your computer until you finish or close the browser.",
       },
     ],
   },
