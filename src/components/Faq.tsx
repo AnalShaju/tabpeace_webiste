@@ -10,7 +10,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "When can I get it?",
-    a: "Soon, on the Chrome Web Store. The “Add to Chrome” button at the top unlocks the day it goes live.",
+    a: "Now. Click “Add to Chrome” to install it from the Chrome Web Store. It’s free to try.",
   },
 ];
 

@@ -9,19 +9,10 @@ npm run lint
 npm run build
 ```
 
-## Unlock the Chrome button
+## Chrome Web Store link
 
-The button is locked ("coming soon") until the extension is live. To unlock it,
-set these two variables (locally in `.env.local`, on Vercel under
-Project Settings, Environment Variables):
-
-```
-NEXT_PUBLIC_EXTENSION_LIVE=true
-NEXT_PUBLIC_CHROME_STORE_URL=https://chromewebstore.google.com/detail/...
-```
-
-Both are needed. If the URL is empty the button stays locked. These values are
-read at build time, so redeploy after changing them.
+Every "Add to Chrome" button uses `storeUrl` in `src/lib/site.ts`. Change it
+there.
 
 ## Add feature videos
 

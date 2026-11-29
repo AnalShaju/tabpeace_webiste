@@ -1,63 +1,35 @@
-const flag = process.env.NEXT_PUBLIC_EXTENSION_LIVE === "true";
-export const storeUrl = process.env.NEXT_PUBLIC_CHROME_STORE_URL;
+import { site } from "@/lib/site";
 
-/** Live only when the flag is on AND a store URL exists. */
-export const isExtensionLive = flag && Boolean(storeUrl);
+const hoverLarge =
+  "motion-safe:hover:translate-x-[3px] motion-safe:hover:translate-y-[3px] motion-safe:hover:shadow-hard-3";
+const hoverSmall =
+  "motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1px_1px_0_#1c1b17]";
 
+// "lg" is the hero button. "bar" sits in the navbar from 720px up; phones get
+// "menu", the full-width last item of the menu panel.
 const sizes = {
-  lg: "w-full gap-3 rounded-[14px] px-4 py-4 text-base shadow-hard-6 sm:w-auto sm:px-[30px] sm:text-[17px]",
-  sm: "min-h-11 gap-2 px-4 text-[15px] rounded-xl shadow-hard-3",
+  lg: `inline-flex w-full rounded-[14px] border-[3px] px-4 py-4 text-base shadow-hard-6 sm:w-auto sm:px-[30px] sm:text-[17px] ${hoverLarge}`,
+  bar: `hidden rounded-[7px] border-2 px-[14px] py-[7px] text-[12px] leading-4 shadow-hard-2 min-[720px]:inline-flex min-[720px]:text-[13px] ${hoverSmall}`,
+  menu: `mt-[10px] inline-flex min-h-12 w-full rounded-[7px] border-[3px] px-4 py-3 text-[15px] shadow-hard-3 min-[720px]:hidden ${hoverSmall}`,
 } as const;
 
-function LockIcon({ size }: { size: number }) {
+/** The one "Add to Chrome" button. Opens the store listing in a new tab. */
+export default function CtaButton({
+  size = "lg",
+  onClick,
+}: {
+  size?: keyof typeof sizes;
+  onClick?: () => void;
+}) {
   return (
-    <svg
-      aria-hidden="true"
-      className="hidden shrink-0 min-[380px]:block"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <a
+      href={site.storeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      className={`items-center justify-center whitespace-nowrap border-ink bg-orange font-bold text-ink motion-safe:transition-[transform,box-shadow] ${sizes[size]}`}
     >
-      <rect x="4" y="11" width="16" height="10" rx="2" />
-      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-    </svg>
-  );
-}
-
-export default function CtaButton({ size = "lg" }: { size?: "lg" | "sm" }) {
-  const base = `inline-flex items-center justify-center whitespace-nowrap border-[3px] border-ink font-bold ${sizes[size]}`;
-
-  if (isExtensionLive) {
-    const hover =
-      size === "lg"
-        ? "motion-safe:hover:translate-x-[3px] motion-safe:hover:translate-y-[3px] motion-safe:hover:shadow-hard-3"
-        : "motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1px_1px_0_#1c1b17]";
-    return (
-      <a
-        href={storeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${base} bg-orange text-ink motion-safe:transition-[transform,box-shadow] ${hover}`}
-      >
-        Add to Chrome
-      </a>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      disabled
-      aria-disabled="true"
-      className={`${base} cursor-not-allowed bg-locked text-muted`}
-    >
-      <LockIcon size={size === "lg" ? 20 : 16} />
-      {size === "lg" ? "Add to Chrome · coming soon" : "Coming soon"}
-    </button>
+      Add to Chrome
+    </a>
   );
 }

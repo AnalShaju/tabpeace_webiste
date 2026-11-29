@@ -13,6 +13,9 @@ export const site = {
   xUrl: "https://x.com/analshaju_",
   title: "TabPeace: tab groups, just by typing",
   description:
-    "TabPeace is a Chrome extension that sorts your open tabs into Chrome tab groups. Just type what you need. No dragging, sorting or manual grouping. Coming soon.",
+    "TabPeace is a Chrome extension that sorts your open tabs into Chrome tab groups. Just type what you need. No dragging, sorting or manual grouping. Free to try.",
+  /** Chrome Web Store listing. Every "Add to Chrome" button uses this. */
+  storeUrl:
+    "https://chromewebstore.google.com/detail/tabpeace/gjbapigoememnjmohcbhpgicclgjhaon",
   ogAlt: "TabPeace: a smarter way to handle too many tabs",
 } as const;

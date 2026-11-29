@@ -4,9 +4,9 @@ import Features from "@/components/Features";
 import Hero from "@/components/Hero";
 import { site } from "@/lib/site";
 
-// TODO: add SoftwareApplication structured data after the Chrome Web Store
-// listing is live. The extension isn't published yet, and premature or false
-// structured data (offers, ratings, FAQPage) can get the site penalized.
+// TODO: consider SoftwareApplication structured data for the Chrome Web Store
+// listing. Only add facts that are true: false structured data (offers,
+// ratings, FAQPage) can get the site penalized.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Container from "./Container";
-import { isExtensionLive, storeUrl } from "./CtaButton";
+import CtaButton from "./CtaButton";
 
 const links = [
   { href: "/#features", label: "Features" },
@@ -28,55 +28,6 @@ function MenuIcon({ open }: { open: boolean }) {
         <path d="M4 7h16M4 12h16M4 17h16" />
       )}
     </svg>
-  );
-}
-
-/**
- * The Add to Chrome button, one component for both places it appears.
- * where="bar": inside the navbar (locked: only from 720px up, since phones
- * keep it in the menu). where="menu": full-width last item of the phone menu.
- * Live or locked comes from the same source as the hero button.
- */
-function StoreButton({
-  where,
-  onNavigate,
-}: {
-  where: "bar" | "menu";
-  onNavigate?: () => void;
-}) {
-  const base =
-    where === "bar"
-      ? "whitespace-nowrap rounded-[7px] border-2 px-[14px] py-[7px] text-[12px] leading-4 shadow-hard-2 min-[720px]:text-[13px]"
-      : "mt-[10px] w-full justify-center gap-2 rounded-[7px] border-[3px] px-4 py-3 text-[15px] min-h-12 shadow-hard-3 min-[720px]:hidden";
-  const common = `items-center border-ink font-bold ${base}`;
-
-  if (isExtensionLive) {
-    return (
-      <a
-        href={storeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${common} inline-flex bg-orange text-ink motion-safe:transition-[transform,box-shadow] motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1px_1px_0_#1c1b17]`}
-      >
-        Add to Chrome
-      </a>
-    );
-  }
-  // Not live yet: the same orange style as the hero button, pointing at the
-  // hero waitlist form.
-  return (
-    <Link
-      href="/#waitlist"
-      onClick={() => {
-        onNavigate?.();
-        setTimeout(() => document.getElementById("waitlist-email")?.focus(), 0);
-      }}
-      className={`${common} ${
-        where === "bar" ? "hidden min-[720px]:inline-flex" : "inline-flex"
-      } bg-orange text-ink motion-safe:transition-[transform,box-shadow] motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1px_1px_0_#1c1b17]`}
-    >
-      Join the waitlist
-    </Link>
   );
 }
 
@@ -144,7 +95,7 @@ export default function Nav() {
             </ul>
 
             <div className="flex items-center gap-2">
-              <StoreButton where="bar" />
+              <CtaButton size="bar" />
               <button
                 type="button"
                 aria-label="Menu"
@@ -179,7 +130,7 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <StoreButton where="menu" onNavigate={() => setOpen(false)} />
+            <CtaButton size="menu" onClick={() => setOpen(false)} />
           </div>
         </div>
       </Container>
